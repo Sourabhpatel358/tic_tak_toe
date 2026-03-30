@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script >
+function outer(){
+    const outVar="hey ,im inside the outer";
+    function inner(){
+        const InnerVar="hey,im inside the inner var";
+        console.log(InnerVar);
+        console.log(outVar);
+    }
+    return inner;
+}
+const innerfn=outer();
+innerfn(); 
+
+
+function createGreetings(greeting=""){
+    const myGreet = greeting.toUpperCase();
+
+    return function(name){
+        return `${myGreet} ${name}`;
+    };
+};
+const sayhello = createGreetings("hello");
+console.log(sayhello('sourabh'));
+
+
+    </script>
+</body>
+</html>
